@@ -67,9 +67,8 @@ const handleProxy = async (req: NextRequest, { path: pathSegments }: { path: str
  */
 const GRAPHQL_AUTH_ERROR_CODES = new Set<string>([AUTH_ERROR.TOKEN_EXPIRED, 'invalid_auth_token'])
 const isAuthFailure = (response: Response, body: string, isGraphql: boolean): boolean => {
-  if (!isGraphql || !response.ok) return false // GraphQL이 아니거나 200이 아닌 경우는 인증 실패 아님
-
   if (response.status === 401) return true // REST 인증 실패인 경우
+  if (!isGraphql || !response.ok) return false // GraphQL이 아니거나 200이 아닌 경우는 인증 실패 아님
 
   // GraphQL 인증 실패: 200 + errors[].extensions.code(`token_expired`/`invalid_auth_token`)
   try {
