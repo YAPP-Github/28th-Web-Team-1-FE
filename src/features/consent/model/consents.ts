@@ -5,7 +5,7 @@ const PRIVACY_URL = 'https://available-snow-c5b.notion.site/3ac0173187fb80a3af84
 
 export type ConsentField = keyof AgreeSignupConsentsRequest
 
-interface Consent {
+export interface Consent {
   type: ConsentType
   field: ConsentField
   isRequired: boolean
@@ -31,6 +31,9 @@ export const CONSENTS: Consent[] = [
 export const REQUIRED_CONSENTS = CONSENTS.filter((consent) => consent.isRequired)
 export const OPTIONAL_CONSENTS = CONSENTS.filter((consent) => !consent.isRequired)
 
+/** 주어진 항목들을 모두 같은 값으로 채운 체크 상태를 만든다. */
+export const toChecks = (consents: Consent[], value: boolean) => Object.fromEntries(consents.map(({ field }) => [field, value])) as Record<ConsentField, boolean>
+
 /** 동의 시트 체크 초기값. 선택 항목은 반드시 해제 상태로 시작해야 한다. */
-export const INITIAL_CHECKS = Object.fromEntries(CONSENTS.map(({ field }) => [field, false])) as Record<ConsentField, boolean>
-export const OPTIONAL_INITIAL_CHECKS = Object.fromEntries(OPTIONAL_CONSENTS.map(({ field }) => [field, false])) as Record<ConsentField, boolean>
+export const INITIAL_CHECKS = toChecks(CONSENTS, false)
+export const OPTIONAL_INITIAL_CHECKS = toChecks(OPTIONAL_CONSENTS, false)
